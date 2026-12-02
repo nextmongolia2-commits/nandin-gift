@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Нандин — Шинэ жилийн интерактив мэндчилгээ</title>
-<meta name="description" content="Хайртай хүндээ зориулсан, гараараа нээж үзэх шинэ жилийн бэлэг. 13 интерактив мэндчилгээний загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Нээлтийн үнэ 14,900₮.">
+<meta name="description" content="Хайртай хүндээ зориулсан, гараараа нээж үзэх шинэ жилийн бэлэг. 11 интерактив мэндчилгээний загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Нээлтийн үнэ 14,900₮.">
 <meta name="theme-color" content="#07060a">
 <meta property="og:title" content="Нандин — Шинэ жилийн интерактив мэндчилгээ">
-<meta property="og:description" content="13 загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Нээлтийн үнэ 14,900₮.">
+<meta property="og:description" content="11 загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Нээлтийн үнэ 14,900₮.">
 <meta property="og:image" content="assets/logo.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="mn_MN">
@@ -24,86 +24,98 @@
 :root{
   --bg:#07060a; --bg-2:#10080e; --wine:#4a1020; --wine-2:#6e1a2c;
   --gold:#e6c88a; --gold-2:#f3ddb0; --gold-dim:rgba(230,200,138,.18);
-  --ink:#f6efe4; --muted:#b9a893; --line:rgba(230,200,138,.22);
+  --ink:#f6efe4; --muted:#cbb9a3; --line:rgba(230,200,138,.22);
   --card:#120b10; --safe:env(safe-area-inset-bottom,0px);
+  --head:72px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-weight:500}
 html{scroll-behavior:smooth}
-body{padding-bottom:calc(88px + var(--safe))}
+body{padding-bottom:calc(96px + var(--safe));font-size:16px;line-height:1.55}
 img{max-width:100%;display:block}
 a{color:inherit}
+button{font:inherit;color:inherit}
 .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
 .gold{color:var(--gold)}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}
 
-/* header */
-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  background:linear-gradient(180deg,rgba(7,6,10,.92),rgba(7,6,10,.72) 70%,transparent);
-  border-bottom:1px solid transparent}
-header .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0 10px;width:min(1120px,calc(100% - 32px));margin:0 auto}
+header{position:sticky;top:0;z-index:40;background:#07060a}
+header .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0;width:min(1120px,calc(100% - 32px));margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.45)}
+.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.45)}
 .brand .nm{font-family:Serif,serif;font-weight:600;font-size:22px;letter-spacing:.18em;color:var(--gold-2)}
 nav{display:flex;gap:8px;align-items:center}
-nav a{text-decoration:none;font-size:13px;letter-spacing:.04em;padding:8px 12px;border-radius:999px;color:var(--muted)}
-nav a.pri{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1c0c;font-weight:600}
+nav a{text-decoration:none;font-family:Display,Manrope,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;padding:9px 14px;border-radius:999px;color:var(--muted)}
+nav a.pri{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1c0c}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:28px 0 48px;min-height:86svh;display:flex;align-items:center}
+.filters{position:sticky;top:62px;z-index:35;padding:0 0 8px;
+  background:#07060a;border-bottom:1px solid rgba(230,200,138,.14)}
+.pills{display:flex;flex-wrap:nowrap;gap:8px;width:min(1120px,100%);margin:0 auto;padding:6px 16px 8px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{appearance:none;border:1px solid var(--line);background:rgba(18,11,16,.72);color:var(--ink);
+  border-radius:999px;padding:8px 13px;font-family:Display,Manrope,sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:.01em;cursor:pointer;line-height:1.2;white-space:nowrap;flex:0 0 auto}
+.pill.on{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1c0c;border-color:transparent;
+  box-shadow:0 8px 20px rgba(230,200,138,.22)}
+
+.hero{position:relative;overflow:hidden;padding:14px 0 22px;scroll-margin-top:126px}
 .hero:before{content:"";position:absolute;inset:-20% -10% auto;height:70%;pointer-events:none;
   background:radial-gradient(ellipse at 70% 0%,rgba(110,26,44,.45),transparent 60%),
              radial-gradient(ellipse at 10% 40%,rgba(230,200,138,.10),transparent 50%)}
-.silk{position:absolute;right:-8%;top:8%;width:min(46vw,520px);opacity:.42;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.95) 28%,#000 70%,transparent 100%);
+.silk{position:absolute;right:-8%;top:0;width:min(46vw,520px);opacity:.38;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.95) 28%,#000 70%,transparent 100%);
   -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.95) 28%,#000 70%,transparent 100%);pointer-events:none;filter:saturate(1.05)}
-.hero-grid{position:relative;display:grid;gap:28px}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
-h1{font-family:Serif,serif;font-weight:500;font-size:clamp(34px,8.4vw,68px);line-height:1.12;margin:0 0 18px;letter-spacing:-.01em;
-  text-wrap:balance}
-.lead{font-size:clamp(15px,2.4vw,18px);line-height:1.65;color:var(--muted);max-width:36em;margin:0 0 26px}
-.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 8px}
+.hero-grid{position:relative}
+.eyebrow{font-family:Display,sans-serif;font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+h1{font-family:Serif,serif;font-weight:500;font-size:clamp(28px,7.2vw,62px);line-height:1.16;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.lead{font-size:clamp(16px,2.4vw,18px);line-height:1.6;color:var(--muted);max-width:36em;margin:0 0 16px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 6px}
 .price .old{color:#8a7a68;text-decoration:line-through;text-decoration-color:#8a7a68;font-size:18px}
-.price .now{font-family:Serif,serif;font-size:clamp(28px,6vw,40px);color:var(--gold-2);font-weight:600}
-.price-note{font-size:13px;color:var(--gold);letter-spacing:.04em;margin:0 0 22px}
-.promise{margin:0 0 28px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(230,200,138,.05);
-  font-size:15px;line-height:1.55;max-width:36em}
+.price .now{font-family:Serif,serif;font-size:clamp(30px,6.4vw,42px);color:var(--gold-2);font-weight:600}
+.price-note{font-size:14px;color:var(--gold);letter-spacing:.03em;margin:0 0 18px;font-weight:600}
+.promise{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(230,200,138,.05);
+  font-size:16px;line-height:1.55;max-width:36em}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;
-  padding:13px 20px;font-weight:600;font-size:14px;letter-spacing:.02em;transition:transform .2s,box-shadow .2s,background .2s}
+  padding:14px 22px;font-family:Display,Manrope,sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;transition:transform .2s,box-shadow .2s,background .2s;min-height:48px}
 .btn:active{transform:scale(.98)}
 .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1c0c;box-shadow:0 10px 30px rgba(230,200,138,.22)}
 .btn-ghost{border:1px solid var(--line);color:var(--gold-2);background:rgba(255,255,255,.03)}
 
-/* steps */
-.steps{padding:10px 0 56px}
-.sec-kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
-h2{font-family:Serif,serif;font-weight:500;font-size:clamp(28px,6vw,42px);margin:0 0 22px}
-.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.step{padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));min-height:148px}
-.step b{display:block;font-family:Serif,serif;font-weight:600;font-size:28px;color:var(--gold);margin:0 0 8px}
-.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.steps{padding:6px 0 36px;scroll-margin-top:126px}
+.sec-kicker{font-family:Display,sans-serif;font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+h2{font-family:Serif,serif;font-weight:500;font-size:clamp(26px,5.6vw,40px);margin:0 0 18px;line-height:1.2;text-wrap:balance}
+.step-grid{display:grid;gap:10px}
+.step{display:flex;align-items:flex-start;gap:14px;padding:16px 16px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015))}
+.step b{flex:0 0 auto;font-family:Serif,serif;font-weight:600;font-size:28px;color:var(--gold);line-height:1;min-width:1.4em}
+.step p{margin:0;color:var(--ink);font-size:16px;line-height:1.5}
 .step strong{color:var(--ink);font-weight:600}
 
-/* catalog */
-.catalog{padding:8px 0 64px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);
-  text-decoration:none;color:inherit;box-shadow:0 20px 40px rgba(0,0,0,.28)}
-.card .shot{aspect-ratio:3/4;overflow:hidden;background:#0a0710;position:relative}
+.catalog{padding:4px 0 56px;scroll-margin-top:126px}
+.feat-kicker{margin-top:6px}
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+.rest-head{grid-column:1/-1;font-family:Serif,serif;font-weight:500;font-size:clamp(22px,4.4vw,30px);margin:12px 0 0;color:var(--gold-2)}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);
+  color:inherit;box-shadow:0 20px 40px rgba(0,0,0,.28)}
+.card[hidden]{display:none}
+.card .shot{aspect-ratio:5/4;overflow:hidden;background:#0a0710;position:relative}
+.card.wow .shot{aspect-ratio:5/4}
 .card .shot img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s ease}
 .card:hover .shot img{transform:scale(1.04)}
-.card .meta{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-family:Serif,serif;font-weight:600;font-size:18px;margin:0;letter-spacing:.01em}
-.card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45;flex:1}
-.card .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.badge{position:absolute;left:10px;top:10px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.14em;padding:5px 9px;border-radius:999px;
-  color:#2a1c0c;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 1px rgba(255,240,200,.5)}
+.card .meta{padding:16px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:Display,Manrope,sans-serif;font-weight:700;font-size:20px;margin:0;letter-spacing:.01em;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;flex:1}
+.card .row{display:flex;gap:8px;margin-top:8px}
+.badge{position:absolute;left:10px;top:10px;z-index:2;font-family:Display,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:999px;
+  color:#2a1c0c;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 1px rgba(255,240,200,.5);max-width:calc(100% - 20px)}
 .card.wow{border-color:rgba(230,200,138,.55);box-shadow:0 20px 40px rgba(0,0,0,.28),0 0 0 1px rgba(230,200,138,.25),0 0 30px rgba(230,200,138,.12)}
-.chip{font-size:11px;padding:7px 10px;border-radius:999px;text-decoration:none;font-weight:600}
-.chip-view{border:1px solid var(--line);color:var(--gold-2)}
+.chip{flex:1;display:inline-flex;align-items:center;justify-content:center;font-family:Display,Manrope,sans-serif;font-size:15px;padding:12px 12px;border-radius:999px;text-decoration:none;font-weight:700;min-height:48px;text-align:center}
+.chip-view{border:1px solid var(--line);color:var(--gold-2);background:rgba(255,255,255,.03)}
 .chip-buy{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1c0c}
 
-/* order */
-.order{padding:8px 0 40px}
+.order{padding:8px 0 40px;scroll-margin-top:126px}
 .order-box{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:28px 20px;
   background:
     radial-gradient(ellipse at 100% 0%,rgba(110,26,44,.35),transparent 55%),
@@ -112,33 +124,58 @@ h2{font-family:Serif,serif;font-weight:500;font-size:clamp(28px,6vw,42px);margin
 .order-box .lead{margin-bottom:20px}
 .channels{display:flex;flex-wrap:wrap;gap:10px}
 
-footer{padding:8px 0 24px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-align:center}
-footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-size:13px;margin-bottom:6px}
+footer{padding:8px 0 24px;color:var(--muted);font-size:13px;letter-spacing:.08em;text-align:center}
+footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-size:14px;margin-bottom:6px}
 
-/* sticky buy bar */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + var(--safe));
   background:linear-gradient(180deg,transparent,rgba(7,6,10,.92) 28%);display:flex;justify-content:center}
 .sticky a{width:min(560px,100%)}
 
-@media (min-width:800px){
+.ay-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(12,8,12,.55);
+  color:var(--gold-2);border-radius:999px;padding:8px 10px;cursor:pointer;
+  font-family:Display,Manrope,sans-serif;font-weight:700;font-size:12px;letter-spacing:.02em;min-height:42px}
+.ay-btn .eq{display:none;align-items:flex-end;gap:2px;height:14px;width:14px}
+.ay-btn.on .eq{display:flex}
+.ay-btn.on .ay-ico{display:none}
+.ay-short{display:inline}
+.ay-txt{display:none}
+.ay-btn .eq i{display:block;width:3px;border-radius:2px;background:var(--gold-2);animation:eq 1s ease-in-out infinite}
+.ay-btn .eq i:nth-child(1){height:40%;animation-delay:0s}
+.ay-btn .eq i:nth-child(2){height:80%;animation-delay:.15s}
+.ay-btn .eq i:nth-child(3){height:55%;animation-delay:.3s}
+@keyframes eq{
+  0%,100%{transform:scaleY(.45)}
+  50%{transform:scaleY(1)}
+}
+
+@media (min-width:640px){
+  .step-grid{grid-template-columns:repeat(3,1fr)}
+  .step{flex-direction:column;min-height:148px;gap:10px}
+  .cards{grid-template-columns:1fr 1fr;gap:18px}
+  .card .shot,.card.wow .shot{aspect-ratio:5/4}
+}
+@media (min-width:980px){
   body{padding-bottom:24px}
   .sticky{display:none}
-  .hero{min-height:78vh;padding:48px 0 64px}
-  .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center}
-  .step-grid{grid-template-columns:repeat(4,1fr)}
+  .ay-short{display:none}
+  .ay-txt{display:inline}
+  .ay-btn{padding:8px 12px 8px 10px}
+  .hero{padding:36px 0 48px}
+  .hero-grid{max-width:42em}
   .cards{grid-template-columns:repeat(4,1fr);gap:18px}
-  .card h3{font-size:20px}
-  .card p{font-size:13.5px}
-  .order-box{padding:48px 44px}
+  .card h3{font-size:19px}
   .silk{opacity:.55}
+  .order-box{padding:48px 44px}
+  nav a:not(.pri){display:inline-flex}
 }
-@media (max-width:420px){
-  .card h3{font-size:16px}
+@media (max-width:979px){
   nav a:not(.pri){display:none}
 }
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="page">
 <header>
   <div class="bar">
     <a class="brand" href="#top">
@@ -147,10 +184,25 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
     </a>
     <nav>
       <a href="#zagvar">Загварууд</a>
+      <button type="button" class="ay-btn" id="ay-btn" aria-pressed="false" aria-label="Ая асаах">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ay-ico" id="ay-ico">🔇</span>
+        <span class="ay-short">Ая</span>
+        <span class="ay-txt" id="ay-txt">Ая асаах</span>
+      </button>
       <a class="pri" href="https://m.me/61596656535979" target="_blank" rel="noopener">Захиалах</a>
     </nav>
   </div>
 </header>
+
+<div class="filters" id="filters">
+  <div class="pills" role="tablist" aria-label="Загварын ангилал">
+    <button type="button" class="pill on" role="tab" aria-selected="true" data-cat="all">Бүгд (11)</button>
+    <button type="button" class="pill" role="tab" aria-selected="false" data-cat="hot">🔥 Хамгийн эрэлттэй</button>
+    <button type="button" class="pill" role="tab" aria-selected="false" data-cat="love">💝 Хайртдаа · Найздаа</button>
+    <button type="button" class="pill" role="tab" aria-selected="false" data-cat="nye">🎄 Шинэ жилийн уур амьсгал</button>
+  </div>
+</div>
 
 <section class="hero" id="top">
   <img class="silk" src="assets/silk.jpg" alt="">
@@ -158,13 +210,12 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
     <div>
       <p class="eyebrow">Шинэ жилийн дижитал бэлэг · 2027</p>
       <h1>Хайртай хүндээ зориулсан, гараараа нээж үзэх бэлэг.</h1>
-      <p class="lead">Найз, хайртай хүн, ээж аав — хэнд ч илгээж болно. Загвараа утсан дээрээ дарж үзээд захиалаарай. Бид таны нэр, үг, зургаар хувийн линк болгоод өгнө.</p>
+      <p class="lead">Найз, хайртай хүн, ээж аав — хэнд ч илгээж болно. Загвараа дарж үзээд захиалаарай.</p>
       <div class="price">
         <span class="old">24,900₮</span>
-        <span class="now">Нээлтийн үнэ: 14,900₮</span>
+        <span class="now">14,900₮</span>
       </div>
-      <p class="price-note">Эхний 10 хүнд • 12/5 хүртэл</p>
-      <p class="promise">Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Та тэр линкийг шууд илгээнэ.</p>
+      <p class="price-note">Нээлтийн хямдрал • Эхний 10 хүнд • 12/5 хүртэл</p>
       <div class="ctas">
         <a class="btn btn-gold" href="#zagvar">Загварууд үзэх</a>
         <a class="btn btn-ghost" href="https://m.me/61596656535979" target="_blank" rel="noopener">Мессенжерээр захиалах</a>
@@ -176,161 +227,140 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
 <section class="steps" id="yavts">
   <div class="wrap">
     <p class="sec-kicker">Хэрхэн захиалах вэ</p>
-    <h2>Дөрвөн энгийн алхам.</h2>
+    <h2>Гурван энгийн алхам.</h2>
     <div class="step-grid">
-      <div class="step"><b>01</b><p><strong>Загвараа сонгоно.</strong> Доорх арван гурван загвар бүрийг утсан дээрээ дарж үзээрэй.</p></div>
-      <div class="step"><b>02</b><p><strong>Захиалга илгээнэ.</strong> Мессенжер эсвэл TikTok <span class="gold">@.gift589</span> руу «энийг авья» гэж бичээрэй.</p></div>
-      <div class="step"><b>03</b><p><strong>Нэр, үг, зургаа явуулна.</strong> Хэнд зориулж байгаа, юу хэлэх, нэмэх зургаа илгээнэ.</p></div>
-      <div class="step"><b>04</b><p><strong>Хувийн линк авна.</strong> Бид 15 минутад бэлэн болгоод өгнө — та шууд илгээнэ.</p></div>
+      <div class="step"><b>1</b><p><strong>Загвараа дарж үзнэ.</strong> Доорх арван нэгэн загвараас сонгоод утсан дээрээ нээгээд үзээрэй.</p></div>
+      <div class="step"><b>2</b><p><strong>Мессенжерээр нэр, үг, зургаа өгнө.</strong> «Захиалах» дарж, хэнд өгөх, юу хэлэх, нэмэх зургаа явуулна.</p></div>
+      <div class="step"><b>3</b><p><strong>15 минутад бэлэн хувийн линк авна.</strong> Бид бэлэн болгоод өгнө — та шууд илгээнэ.</p></div>
     </div>
   </div>
 </section>
 
 <section class="catalog" id="zagvar">
   <div class="wrap">
-    <p class="sec-kicker">Арван гурван загвар</p>
-    <h2>Дарж үзээд, энийг авья гэж захиалаарай.</h2>
-    <div class="cards">
-      <article class="card wow">
-        <a class="shot" href="demo/duut-beleg/"><span class="badge">ШИНЭ • ОНЦГОЙ</span><img src="assets/thumbs/duut-beleg.jpg" alt="Дуут мэндчилгээтэй бэлэг"></a>
+    <p class="sec-kicker" id="cat-kicker">Арван нэгэн загвар</p>
+    <h2 id="cat-title">Дарж үзээд, энийг авья гэж захиалаарай.</h2>
+    <p class="sec-kicker feat-kicker" id="feat-kicker">Хамгийн их захиалагддаг • Онцгой сонголтууд</p>
+    <div class="cards" id="cards">
+      <article class="card wow" data-id="gatsuur" data-cats="hot nye">
+        <a class="shot" href="demo/gatsuur/"><span class="badge">🔥 Хамгийн эрэлттэй</span><img src="assets/thumbs/gatsuur.jpg" alt="Гацуур"></a>
+        <div class="meta">
+          <h3>Гацуур</h3>
+          <p>Чимэглэл бүрийг дарахад дотроос нь хүсэл, зураг нээгдэнэ.</p>
+          <div class="row">
+            <a class="chip chip-view" href="demo/gatsuur/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%93%D0%B0%D1%86%D1%83%D1%83%D1%80%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+          </div>
+        </div>
+      </article>
+      <article class="card wow" data-id="duut-beleg" data-cats="hot love">
+        <a class="shot" href="demo/duut-beleg/"><span class="badge">⭐ Онцгой • Дуу хоолойтой</span><img src="assets/thumbs/duut-beleg.jpg" alt="Дуут мэндчилгээтэй бэлэг"></a>
         <div class="meta">
           <h3>Дуут мэндчилгээтэй бэлэг</h3>
-          <p>Лацтай дугтуй нээгдэхэд алтан гэрэл цацарч, пянз эргэн таны хоолой эгшиглэнэ. Зургууд хөвж, үгс кино шиг бичигдэнэ.</p>
+          <p>Хайрцаг нээгдэхэд таны дуу хоолой эгшиглэж, дурсамжийн зурагнууд унаж ирнэ.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/duut-beleg/">Шууд үзэх</a>
+            <a class="chip chip-view" href="demo/duut-beleg/">Үзэх</a>
             <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%94%D1%83%D1%83%D1%82%20%D0%BC%D1%8D%D0%BD%D0%B4%D1%87%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D%D1%82%D1%8D%D0%B9%20%D0%B1%D1%8D%D0%BB%D1%8D%D0%B3%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card wow">
-        <a class="shot" href="demo/hos-tosgon/"><span class="badge">ШИНЭ • ОНЦГОЙ</span><img src="assets/thumbs/hos-tosgon.jpg" alt="Хосын цастай тосгон"></a>
+      <article class="card wow" data-id="baishin" data-cats="hot love">
+        <a class="shot" href="demo/baishin/"><span class="badge">✨ Шилдэг сонголт</span><img src="assets/thumbs/baishin.jpg" alt="Байшин (12 цонхтой)"></a>
         <div class="meta">
-          <h3>Хосын цастай тосгон</h3>
-          <p>Туяатай тосгоноос 5 нууц цэг олж, урагдсан зургийн хоёр хагасыг нийлүүлэхэд алтан гялбаа гарна.</p>
+          <h3>Байшин (12 цонхтой)</h3>
+          <p>Арван хоёр цонхыг нэг нэгээр нь нээж, зураг болон үгээ уншина.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/hos-tosgon/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A5%D0%BE%D1%81%D1%8B%D0%BD%20%D1%86%D0%B0%D1%81%D1%82%D0%B0%D0%B9%20%D1%82%D0%BE%D1%81%D0%B3%D0%BE%D0%BD%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+            <a class="chip chip-view" href="demo/baishin/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D0%B0%D0%B9%D1%88%D0%B8%D0%BD%20%2812%20%D1%86%D0%BE%D0%BD%D1%85%D1%82%D0%BE%D0%B9%29%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card wow">
-        <a class="shot" href="demo/advent/"><span class="badge">ШИНЭ • ОНЦГОЙ</span><img src="assets/thumbs/advent.jpg" alt="12 өдрийн сюрприз хуанли"></a>
+      <article class="card wow" data-id="tsooj" data-cats="hot nye">
+        <a class="shot" href="demo/tsooj/"><span class="badge">🔒 Хит загвар</span><img src="assets/thumbs/tsooj.jpg" alt="00:00 Нууц захиа"></a>
         <div class="meta">
-          <h3>12 өдрийн сюрприз хуанли</h3>
-          <p>12 хаалга, хаалга бүр өөр: алтан тасалбар арчих, асуулт, одны орд, зураг угаах. 12-р хаалганд гол захиа.</p>
+          <h3>00:00 Нууц захиа</h3>
+          <p>Цоожыг нээхэд дотроос нь нууц захиа, зураг гарна.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/advent/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB12%20%D3%A9%D0%B4%D1%80%D0%B8%D0%B9%D0%BD%20%D1%81%D1%8E%D1%80%D0%BF%D1%80%D0%B8%D0%B7%20%D1%85%D1%83%D0%B0%D0%BD%D0%BB%D0%B8%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+            <a class="chip chip-view" href="demo/tsooj/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB00%3A00%20%D0%9D%D1%83%D1%83%D1%86%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card">
-        <a class="shot" href="demo/tsasan-hun/"><img src="assets/thumbs/tsasan-hun.jpg" alt="Цасан хүн угсрая"></a>
-        <div class="meta">
-          <h3>Цасан хүн угсрая</h3>
-          <p>Гурван бөмбөг, малгай, ороолт тавиад цасан хүнээ амилуулна. Шинэ оны захиа яг тэр мөчид нээгдэнэ.</p>
-          <div class="row">
-            <a class="chip chip-view" href="demo/tsasan-hun/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A6%D0%B0%D1%81%D0%B0%D0%BD%20%D1%85%D2%AF%D0%BD%20%D1%83%D0%B3%D1%81%D1%80%D0%B0%D1%8F%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="demo/hairtsag/"><img src="assets/thumbs/hairtsag.jpg" alt="Бэлгийн хайрцаг"></a>
-        <div class="meta">
-          <h3>Бэлгийн хайрцаг</h3>
-          <p>Гялалзсан туузыг татаад, гурван давхар хайрцаг нээгэхэд Polaroid болон захиа гарч ирнэ.</p>
-          <div class="row">
-            <a class="chip chip-view" href="demo/hairtsag/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D1%8D%D0%BB%D0%B3%D0%B8%D0%B9%D0%BD%20%D1%85%D0%B0%D0%B9%D1%80%D1%86%D0%B0%D0%B3%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="demo/gatsuur/"><img src="assets/thumbs/gatsuur.jpg" alt="Хүслийн гацуур"></a>
-        <div class="meta">
-          <h3>Хүслийн гацуур</h3>
-          <p>Чимэглэл бүрт нэг хүсэл нуугдсан. Дараад нэг нэгээр нь нээгээрэй.</p>
-          <div class="row">
-            <a class="chip chip-view" href="demo/gatsuur/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A5%D2%AF%D1%81%D0%BB%D0%B8%D0%B9%D0%BD%20%D0%B3%D0%B0%D1%86%D1%83%D1%83%D1%80%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="demo/baishin/"><img src="assets/thumbs/baishin.jpg" alt="Шинэ оны байшин"></a>
-        <div class="meta">
-          <h3>Шинэ оны байшин</h3>
-          <p>Арван хоёр өнгөт хаалгыг нээж, тоот бүрийн цаана нуусан бэлгээ үзээрэй.</p>
-          <div class="row">
-            <a class="chip chip-view" href="demo/baishin/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A8%D0%B8%D0%BD%D1%8D%20%D0%BE%D0%BD%D1%8B%20%D0%B1%D0%B0%D0%B9%D1%88%D0%B8%D0%BD%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="demo/tsooj/"><img src="assets/thumbs/tsooj.jpg" alt="Нууц захидал"></a>
-        <div class="meta">
-          <h3>Нууц захидал</h3>
-          <p>00:00 болтол нээгдэхгүй. Шинэ он гарах мөчид захиа өөрөө нээгдэнэ.</p>
-          <div class="row">
-            <a class="chip chip-view" href="demo/tsooj/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%9D%D1%83%D1%83%D1%86%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B4%D0%B0%D0%BB%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
+      <h3 class="rest-head" id="rest-head">Бусад загварууд</h3>
+      <article class="card" data-id="nom" data-cats="love">
         <a class="shot" href="demo/nom/"><img src="assets/thumbs/nom.jpg" alt="Дурсамжийн ном"></a>
         <div class="meta">
           <h3>Дурсамжийн ном</h3>
-          <p>Хилэнгэн хавтас нээгдэж, захидал, дурсамж, шинэ оны хүсэл дараалана.</p>
+          <p>Хуудсыг эргүүлэхэд зураг, дурсамжийн үгс ил гарна.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/nom/">Шууд үзэх</a>
+            <a class="chip chip-view" href="demo/nom/">Үзэх</a>
             <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%94%D1%83%D1%80%D1%81%D0%B0%D0%BC%D0%B6%D0%B8%D0%B9%D0%BD%20%D0%BD%D0%BE%D0%BC%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card">
-        <a class="shot" href="demo/tsonh/"><img src="assets/thumbs/tsonh.jpg" alt="Хярууны цонх"></a>
+      <article class="card" data-id="tsonh" data-cats="love">
+        <a class="shot" href="demo/tsonh/"><img src="assets/thumbs/tsonh.jpg" alt="Хяруутай цонх"></a>
         <div class="meta">
-          <h3>Хярууны цонх</h3>
-          <p>Хуруугаараа хярууг арчихад дулаан өрөө, гол үг, хүслүүд ил гарна.</p>
+          <h3>Хяруутай цонх</h3>
+          <p>Хяруутай цонхыг хуруугаараа арчихад доороос нь захиа, зураг гарна.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/tsonh/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A5%D1%8F%D1%80%D1%83%D1%83%D0%BD%D1%8B%20%D1%86%D0%BE%D0%BD%D1%85%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+            <a class="chip chip-view" href="demo/tsonh/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A5%D1%8F%D1%80%D1%83%D1%83%D1%82%D0%B0%D0%B9%20%D1%86%D0%BE%D0%BD%D1%85%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-id="hairtsag" data-cats="love">
+        <a class="shot" href="demo/hairtsag/"><img src="assets/thumbs/hairtsag.jpg" alt="Бэлгийн хайрцаг"></a>
+        <div class="meta">
+          <h3>Бэлгийн хайрцаг</h3>
+          <p>Туузыг татаж хайрцгаа задлахад дотор нь зураг, захиа гарна.</p>
+          <div class="row">
+            <a class="chip chip-view" href="demo/hairtsag/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D1%8D%D0%BB%D0%B3%D0%B8%D0%B9%D0%BD%20%D1%85%D0%B0%D0%B9%D1%80%D1%86%D0%B0%D0%B3%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="tsasan-hun" data-cats="nye">
+        <a class="shot" href="demo/tsasan-hun/"><img src="assets/thumbs/tsasan-hun.jpg" alt="Цасан хүн угсрах"></a>
+        <div class="meta">
+          <h3>Цасан хүн угсрах</h3>
+          <p>Цасан хүнээ өөрөө угсраад амилуулахад шинэ оны мэндчилгээ нээгдэнэ.</p>
+          <div class="row">
+            <a class="chip chip-view" href="demo/tsasan-hun/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A6%D0%B0%D1%81%D0%B0%D0%BD%20%D1%85%D2%AF%D0%BD%20%D1%83%D0%B3%D1%81%D1%80%D0%B0%D1%85%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="bombog" data-cats="nye">
         <a class="shot" href="demo/bombog/"><img src="assets/thumbs/bombog.jpg" alt="Цасан бөмбөлөг"></a>
         <div class="meta">
           <h3>Цасан бөмбөлөг</h3>
-          <p>Утсаа сэгсрэх эсвэл товч дарах бүрт шинэ хүсэл цас шиг бууж ирнэ.</p>
+          <p>Бөмбөлгийг сэгсрэхэд цас орж, дотроос нь үг гарна.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/bombog/">Шууд үзэх</a>
+            <a class="chip chip-view" href="demo/bombog/">Үзэх</a>
             <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A6%D0%B0%D1%81%D0%B0%D0%BD%20%D0%B1%D3%A9%D0%BC%D0%B1%D3%A9%D0%BB%D3%A9%D0%B3%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card">
-        <a class="shot" href="demo/salyut/"><img src="assets/thumbs/salyut.jpg" alt="Шөнө дундын салют"></a>
+      <article class="card" data-id="salyut" data-cats="nye">
+        <a class="shot" href="demo/salyut/"><img src="assets/thumbs/salyut.jpg" alt="Салют"></a>
         <div class="meta">
-          <h3>Шөнө дундын салют</h3>
-          <p>Шөнө дундын тоолол дуусаж, салют одонд мэндчилгээ бичигдэнэ.</p>
+          <h3>Салют</h3>
+          <p>Салют буудахад тэнгэрт шинэ оны мэндчилгээ бичигдэнэ.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/salyut/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A8%D3%A9%D0%BD%D3%A9%20%D0%B4%D1%83%D0%BD%D0%B4%D1%8B%D0%BD%20%D1%81%D0%B0%D0%BB%D1%8E%D1%82%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+            <a class="chip chip-view" href="demo/salyut/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%A1%D0%B0%D0%BB%D1%8E%D1%82%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
-      <article class="card">
-        <a class="shot" href="demo/dun/"><img src="assets/thumbs/dun.jpg" alt="Бидний оны дүн"></a>
+      <article class="card" data-id="dun" data-cats="nye">
+        <a class="shot" href="demo/dun/"><img src="assets/thumbs/dun.jpg" alt="Оны дүн"></a>
         <div class="meta">
-          <h3>Бидний оны дүн</h3>
-          <p>Жилийн тоо, шилдэг мөч, оны дуу, захидал — нэгэн түүх болон нээгдэнэ.</p>
+          <h3>Оны дүн</h3>
+          <p>2026 оны дурсамж, тоонууд нэгэн тайлан болон нээгдэнэ.</p>
           <div class="row">
-            <a class="chip chip-view" href="demo/dun/">Шууд үзэх</a>
-            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D0%B8%D0%B4%D0%BD%D0%B8%D0%B9%20%D0%BE%D0%BD%D1%8B%20%D0%B4%D2%AF%D0%BD%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
+            <a class="chip chip-view" href="demo/dun/">Үзэх</a>
+            <a class="chip chip-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%9E%D0%BD%D1%8B%20%D0%B4%D2%AF%D0%BD%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Захиалах</a>
           </div>
         </div>
       </article>
@@ -358,9 +388,162 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
     <div>Шинэ жилийн интерактив мэндчилгээ</div>
   </div>
 </footer>
+</div>
 
 <div class="sticky">
   <a class="btn btn-gold" href="https://m.me/61596656535979" target="_blank" rel="noopener">Захиалах · 14,900₮</a>
 </div>
+
+<audio id="ny-ambient" src="assets/ny-ambient.mp3" preload="auto" loop playsinline></audio>
+
+<script>
+(function(){
+  var titles = {
+    all:  {kicker:"Арван нэгэн загвар", title:"Дарж үзээд, энийг авья гэж захиалаарай."},
+    hot:  {kicker:"Хамгийн эрэлттэй", title:"Одоо хамгийн их захиалагдаж буй дөрвөн загвар."},
+    love: {kicker:"Хайртдаа · Найздаа", title:"Хайртай хүн, найздаа зориулсан бүлээн бэлгүүд."},
+    nye:  {kicker:"Шинэ жилийн уур амьсгал", title:"Яг одоо нээж тоглодог шинэ жилийн бэлгүүд."}
+  };
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".pill"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var featKicker = document.getElementById("feat-kicker");
+  var restHead = document.getElementById("rest-head");
+  var catKicker = document.getElementById("cat-kicker");
+  var catTitle = document.getElementById("cat-title");
+
+  function applyFilter(cat){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = cat === "all" || (" " + c.getAttribute("data-cats") + " ").indexOf(" " + cat + " ") !== -1;
+      if(ok){ c.hidden = false; shown++; }
+      else { c.hidden = true; }
+    });
+    featKicker.hidden = !(cat === "all" || cat === "hot");
+    restHead.hidden = cat !== "all";
+    var t = titles[cat] || titles.all;
+    catKicker.textContent = t.kicker;
+    catTitle.textContent = t.title;
+    return shown;
+  }
+
+  pills.forEach(function(p){
+    p.addEventListener("click", function(){
+      pills.forEach(function(x){
+        x.classList.remove("on");
+        x.setAttribute("aria-selected","false");
+      });
+      p.classList.add("on");
+      p.setAttribute("aria-selected","true");
+      applyFilter(p.getAttribute("data-cat"));
+    });
+  });
+
+  /* Soft falling snow */
+  var canvas = document.getElementById("snow");
+  var ctx = canvas.getContext("2d");
+  var flakes = [];
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function makeFlakes(){
+    var n = Math.min(64, Math.max(28, Math.round(window.innerWidth / 18)));
+    flakes = [];
+    for(var i=0;i<n;i++){
+      flakes.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: 0.7 + Math.random()*2.2,
+        s: 0.25 + Math.random()*0.7,
+        a: 0.18 + Math.random()*0.38,
+        w: Math.random()*Math.PI*2,
+        wr: 0.004 + Math.random()*0.01
+      });
+    }
+  }
+  var last = 0, reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(t){
+    if(reduced) return;
+    if(document.hidden){ requestAnimationFrame(tick); return; }
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      f.y += f.s;
+      f.w += f.wr;
+      f.x += Math.sin(f.w) * 0.35;
+      if(f.y > h + 4){ f.y = -4; f.x = Math.random()*w; }
+      if(f.x > w + 4) f.x = -4;
+      if(f.x < -4) f.x = w + 4;
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(243,221,176," + f.a + ")";
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  resize(); makeFlakes();
+  window.addEventListener("resize", function(){ resize(); makeFlakes(); });
+  if(!reduced) requestAnimationFrame(tick);
+
+  /* Ambient music: try autoplay, else start on first touch/click */
+  var audio = document.getElementById("ny-ambient");
+  var btn = document.getElementById("ay-btn");
+  var ico = document.getElementById("ay-ico");
+  var txt = document.getElementById("ay-txt");
+  var wanted = true;
+  audio.loop = true;
+  audio.volume = 0.16;
+
+  function setUI(playing){
+    btn.classList.toggle("on", playing);
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    btn.setAttribute("aria-label", playing ? "Ая унтраах" : "Ая асаах");
+    ico.textContent = playing ? "🎵" : "🔇";
+    txt.textContent = playing ? "Ая асаалттай" : "Ая асаах";
+  }
+
+  function tryPlay(){
+    if(!wanted) return Promise.resolve();
+    var p = audio.play();
+    if(p && p.then){
+      return p.then(function(){ setUI(true); }).catch(function(){ setUI(false); });
+    }
+    setUI(!audio.paused);
+    return Promise.resolve();
+  }
+
+  function isAyEvent(e){
+    var t = e.target;
+    return !!(t && (t === btn || (t.closest && t.closest("#ay-btn"))));
+  }
+  function onFirstGesture(e){
+    if(isAyEvent(e)) return;
+    if(wanted && audio.paused) tryPlay();
+  }
+  ["pointerdown","touchstart","click","keydown"].forEach(function(ev){
+    window.addEventListener(ev, onFirstGesture, {passive:true});
+  });
+
+  btn.addEventListener("pointerdown", function(e){ e.stopPropagation(); }, true);
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if(audio.paused){
+      wanted = true;
+      tryPlay();
+    } else {
+      wanted = false;
+      audio.pause();
+      setUI(false);
+    }
+  });
+
+  if(document.readyState === "complete" || document.readyState === "interactive") tryPlay();
+  else document.addEventListener("DOMContentLoaded", tryPlay);
+  audio.addEventListener("playing", function(){ setUI(true); });
+  audio.addEventListener("pause", function(){ if(!wanted) setUI(false); });
+})();
+</script>
 </body>
 </html>
