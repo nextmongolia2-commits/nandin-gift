@@ -20,11 +20,12 @@ button{font-family:inherit}
   background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 html.reel .nk-edit,html.reel .nk-ed{display:none!important}
-.nd-wm{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:6px;
+.nd-wm{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:6px;
   padding:6px 10px;border-radius:999px;font:600 10.5px/1 Manrope,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;text-decoration:none;
   color:rgba(243,221,176,.94);background:rgba(8,6,10,.52);border:1px solid rgba(230,200,138,.30);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:.92}
 .nd-wm:active{opacity:1}
+.nd-wm-hide{opacity:0!important}
 html.reel .nd-wm,html.nd-nowm .nd-wm{display:none!important}
 .nk-ed{position:fixed;inset:0;z-index:100;background:rgba(4,6,12,.72);display:flex;align-items:flex-end;justify-content:center}
 .nk-ed[hidden]{display:none}
@@ -1093,6 +1094,11 @@ window.NANDIN_PAGE = (function(){
     var a = document.createElement("a"); a.className = "nd-wm"; a.href = "https://nextmongolia2-commits.github.io/nandin-gift/";
     a.target = "_blank"; a.rel = "noopener"; a.textContent = "Нандин-аар бүтээв \u2728";
     document.body.appendChild(a);
+    // the badge carries the brand: hide the template's own tiny «Nandin Gift» footer so they never overlap
+    document.querySelectorAll("body *").forEach(function(e){
+      if (e === a || e.children.length || !/^nandin gift$/i.test((e.textContent || "").trim())) return;
+      if (e.getBoundingClientRect().top > innerHeight - 70) e.classList.add("nd-wm-hide");
+    });
   })();
   if (reel || (document.documentElement.classList.contains("nandin-demo") && !/[?&]edit=1(&|$)/.test(location.search)) || document.documentElement.classList.contains("nandin-gift")) return;
 
