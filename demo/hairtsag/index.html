@@ -20,6 +20,13 @@ button{font-family:inherit}
   background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 html.reel .nk-edit,html.reel .nk-ed{display:none!important}
+.nd-wm{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 10px;border-radius:999px;font:600 10.5px/1 Manrope,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;text-decoration:none;
+  color:rgba(243,221,176,.94);background:rgba(8,6,10,.52);border:1px solid rgba(230,200,138,.30);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:.92}
+.nd-wm:active{opacity:1}
+.nd-wm-hide{opacity:0!important}
+html.reel .nd-wm,html.nd-nowm .nd-wm{display:none!important}
 .nk-ed{position:fixed;inset:0;z-index:100;background:rgba(4,6,12,.72);display:flex;align-items:flex-end;justify-content:center}
 .nk-ed[hidden]{display:none}
 .nk-sheet{width:min(560px,100%);max-height:88vh;overflow:auto;background:#fbf7f0;color:#221c16;border-radius:22px 22px 0 0;padding:18px 18px 26px;font-size:14px}
@@ -183,7 +190,7 @@ h1{margin:8px 0 0;font-family:Display,sans-serif;font-weight:800;font-size:clamp
 
 </style>
 <style id="nandin-demo-css">
-html.nandin-demo .nk-edit,html.nandin-demo .nk-ed,html.nandin-gift .nk-edit,html.nandin-gift .nk-ed{display:none!important}
+html.nandin-demo:not(.nd-edit) .nk-edit,html.nandin-demo:not(.nd-edit) .nk-ed,html.nandin-gift .nk-edit,html.nandin-gift .nk-ed{display:none!important}
 .nd-back,.nd-buy{position:fixed;z-index:28;top:max(10px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;
   text-decoration:none;font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.01em;
   padding:8px 12px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -192,6 +199,7 @@ html.nandin-demo .nk-edit,html.nandin-demo .nk-ed,html.nandin-gift .nk-edit,html
 .nd-buy{right:10px;color:#2a1c0c;background:linear-gradient(180deg,#f3ddb0,#e6c88a);border:1px solid rgba(255,230,180,.35)}
 @media(max-width:360px){.nd-back,.nd-buy{font-size:11.5px;padding:7px 10px}}
 </style>
+<script>if(/[?&]edit=1(&|$)/.test(location.search))document.documentElement.classList.add("nd-edit");</script>
 </head>
 <body>
 
@@ -505,7 +513,21 @@ window.NANDIN_PAGE = (function(){
   })();
   applyAll();
   P.start(cfg, reel, q);
-  if (reel || document.documentElement.classList.contains("nandin-demo") || document.documentElement.classList.contains("nandin-gift")) return;
+  // Free-tier badge. Hidden for paid builds (cfg.watermark === false), reels, and plain catalog demos (no ?edit=1).
+  (function(){
+    var D = document.documentElement.classList;
+    if (reel || cfg.watermark === false || D.contains("nd-nowm")) return;
+    if (D.contains("nandin-demo") && q.get("edit") !== "1") return;
+    var a = document.createElement("a"); a.className = "nd-wm"; a.href = "https://nextmongolia2-commits.github.io/nandin-gift/";
+    a.target = "_blank"; a.rel = "noopener"; a.textContent = "Нандин-аар бүтээв \u2728";
+    document.body.appendChild(a);
+    // the badge carries the brand: hide the template's own tiny «Nandin Gift» footer so they never overlap
+    document.querySelectorAll("body *").forEach(function(e){
+      if (e === a || e.children.length || !/^nandin gift$/i.test((e.textContent || "").trim())) return;
+      if (e.getBoundingClientRect().top > innerHeight - 70) e.classList.add("nd-wm-hide");
+    });
+  })();
+  if (reel || (document.documentElement.classList.contains("nandin-demo") && !/[?&]edit=1(&|$)/.test(location.search)) || document.documentElement.classList.contains("nandin-gift")) return;
 
   var btn = document.createElement("button");
   btn.className = "nk-edit"; btn.type = "button"; btn.textContent = "Засах";
@@ -565,7 +587,8 @@ window.NANDIN_PAGE = (function(){
     if (x === "dl") {
       read(); applyAll();
       var json = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
-      var out = "<!DOCTYPE html>\n" + PRISTINE.replace(
+      var base = PRISTINE.replace(/<html\b[^>]*>/, '<html lang="mn">').replace(/<style id="nandin-demo-css">[\s\S]*?<\/style>\n?/, "");
+      var out = "<!DOCTYPE html>\n" + base.replace(
         /(<script type="application\/json" id="nandin-config">)[\s\S]*?(<\/script>)/,
         function(m, a, b){ return a + "\n" + json + "\n" + b; });
       var blob = new Blob([out], {type: "text/html;charset=utf-8"});
@@ -580,5 +603,6 @@ window.NANDIN_PAGE = (function(){
 
 </script>
 <a class="nd-back" href="../../">← Бүх загвар</a><a class="nd-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D1%8D%D0%BB%D0%B3%D0%B8%D0%B9%D0%BD%20%D1%85%D0%B0%D0%B9%D1%80%D1%86%D0%B0%D0%B3%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Энийг захиалах (14,900₮)</a>
+<script>if(/[?&]edit=1(&|$)/.test(location.search)){var b=document.querySelector(".nd-buy");if(b)b.textContent="Усан тэмдэггүй авах · 14,900₮";}</script>
 </body>
 </html>
