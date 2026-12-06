@@ -82,6 +82,21 @@ body{background:#000}
 .tap.l{left:0}.tap.r{right:0}
 .brand{position:absolute;left:0;right:0;bottom:16px;z-index:21;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
 html.reel .again{visibility:hidden}
+.st{background:radial-gradient(90% 60% at 50% 0%,rgba(232,194,106,.18),transparent 60%),linear-gradient(180deg,#14101a,var(--c-c5));color:#f4ead8}
+.st:after{content:"";position:absolute;inset:-50%;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.scard{position:relative;border:1px solid rgba(232,194,106,.35);border-radius:22px;padding:26px 22px 22px;background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.01));box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.skick{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--c-c1);opacity:.9}
+.snames{font-size:14px;font-weight:600;letter-spacing:.06em;opacity:.75;margin-top:8px}
+.stitle{font-family:Display,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(40px,12.5vw,66px);line-height:.95;margin:14px 0 10px;background:linear-gradient(180deg,#fff6e2,var(--c-c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sline{font-size:15px;line-height:1.4;opacity:.82;margin-bottom:18px}
+.sphoto{width:92px;height:92px;border-radius:50%;object-fit:cover;float:right;margin:-4px 0 0 12px;border:2px solid rgba(232,194,106,.6);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.mtr{margin:12px 0 0}
+.mtr .mh{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.04em}
+.mtr .mh b{color:var(--c-c1);font-variant-numeric:tabular-nums}
+.mtr .mb{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
+.mtr .mb i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--c-c2),var(--c-c1));transition:width 1.4s cubic-bezier(.2,.9,.2,1)}
+.slide.on .mtr .mb i{width:var(--w)}
 
 </style>
 <style id="nandin-demo-css">
@@ -129,6 +144,29 @@ html.nandin-demo:not(.nd-edit) .nk-edit,html.nandin-demo:not(.nd-edit) .nk-ed,ht
       "хамгийн дотно хүн — чи"
     ]
   ],
+  "statusTitle": "Бидний статус",
+  "names": "",
+  "photo": "",
+  "status": "Салшгүй хос",
+  "statusLine": "Нэг дууг 100 удаа хамт сонссон хос",
+  "meters": [
+    [
+      "Хайр",
+      "100"
+    ],
+    [
+      "Бие биеэ ойлгох",
+      "94"
+    ],
+    [
+      "Хамт инээх",
+      "97"
+    ],
+    [
+      "Атаархал",
+      "23"
+    ]
+  ],
   "topTitle": "Оны шилдэг 5 мөч",
   "top": [
     "Анхны цас",
@@ -165,6 +203,16 @@ window.NANDIN_PAGE = (function(){
     h.push('<section class="slide" style="background:var(--c-c3)">' + shape("var(--c-c2)",85,18,70,"float") + shape("var(--c-c1)",10,88,60,"float") +
       '<div style="position:relative"><div class="small in">Шинэ оны бэлэг</div><div class="big in d1" style="font-size:clamp(64px,22vw,130px)">' + esc(cfg.year) +
       '</div><div class="lbl in d2">' + esc(cfg.introTitle) + '</div><div class="in d3" style="margin-top:18px;opacity:.85;font-weight:600">' + esc(cfg.introSub) + ' →</div></div></section>');
+    if (cfg.status){
+      var ms = (cfg.meters || []).slice(0, 5).map(function(m, i){ var v = Math.max(0, Math.min(100, parseInt(m[1], 10) || 0));
+        return '<div class="mtr in d'+Math.min(5, i+2)+'"><div class="mh"><span>'+esc(m[0])+'</span><b class="pct" data-n="'+v+'%">'+v+'%</b></div><div class="mb"><i style="--w:'+v+'%;transition-delay:'+(.35+i*.15)+'s"></i></div></div>';
+      }).join("");
+      h.push('<section class="slide st">' + shape("var(--c-c2)", 88, 8, 46, "float") +
+        '<div style="position:relative"><div class="small in" style="color:var(--c-c1)">' + esc(cfg.year) + ' · ' + esc(cfg.statusTitle || "Бидний статус") + '</div>' +
+        '<div class="scard in d1">' + (cfg.photo ? '<img class="sphoto" alt="" src="'+esc(cfg.photo)+'">' : '') +
+        '<div class="skick">Харилцааны статус</div>' + (cfg.names ? '<div class="snames">'+esc(cfg.names)+'</div>' : '') +
+        '<div class="stitle">' + esc(cfg.status) + '</div><div class="sline">' + esc(cfg.statusLine) + '</div>' + ms + '</div></div></section>');
+    }
     (cfg.stats || []).forEach(function(st, i){
       var bg = C[i % 4], fg = (i % 4 === 0 || i % 4 === 3) ? "#111" : "#fff";
       h.push('<section class="slide" style="background:'+bg+';color:'+fg+'">' +
@@ -197,6 +245,7 @@ window.NANDIN_PAGE = (function(){
     var ss = document.querySelectorAll(".slide");
     ss.forEach(function(s, k){ s.classList.toggle("on", k === cur); });
     var num = ss[cur] && ss[cur].querySelector(".num"); if (num) countUp(num);
+    if (ss[cur]) ss[cur].querySelectorAll(".pct").forEach(function(p){ countUp(p); });
     document.querySelectorAll(".bars b").forEach(function(b, k){ b.style.width = k < cur ? "100%" : "0"; });
   }
   function tick(now){
@@ -209,10 +258,12 @@ window.NANDIN_PAGE = (function(){
     if (reel){
       dur = 999999;
       setTimeout(function(){ NF.move(innerWidth*.82, innerHeight*.6, 0); }, 10);
-      for (var k=1;k<8;k++) (function(k){
-        setTimeout(function(){ NF.move(innerWidth*(.78 + (k%2)*.06), innerHeight*(.55 + (k%3)*.05), 300); }, 900 + 1350*(k-1) - 300);
-        setTimeout(function(){ NF.tap(); go(cur + 1); }, 900 + 1350*(k-1));
-      })(k);
+      var T = [900, 4100], k;
+      for (k = 2; k < n; k++) T.push(Math.min(10600, 4100 + 1100*(k-1)));
+      T.forEach(function(t, i){ if (i >= n - 1) return;
+        setTimeout(function(){ NF.move(innerWidth*(.78 + ((i+1)%2)*.06), innerHeight*(.55 + ((i+1)%3)*.05), 300); }, t - 300);
+        setTimeout(function(){ NF.tap(); go(cur + 1); }, t);
+      });
       setTimeout(function(){ NF.move(innerWidth*.86, innerHeight*.6, 300); }, 11000); setTimeout(function(){ NF.tap(); go(0); }, 11400);
     }
     $("tapR").addEventListener("click", function(){ go(cur + 1); });
@@ -222,7 +273,9 @@ window.NANDIN_PAGE = (function(){
   return {apply: apply, start: start, fileName: "nandin-onii-dun.html", editorTitle: "Оны дүн засах",
     colorNames: {c1:"Өнгө 1", c2:"Өнгө 2", c3:"Өнгө 3", c4:"Өнгө 4", c5:"Бараан"},
     schema: [{key:"year",label:"Он"},{key:"introTitle",label:"Эхний гарчиг"},{key:"introSub",label:"Эхний дэд бичиг"},
-      {key:"stats",label:"Тоонууд (мөр бүрт: тоо | тайлбар)",type:"pairs"},{key:"topTitle",label:"Жагсаалтын гарчиг"},
+      {key:"stats",label:"Тоонууд (мөр бүрт: тоо | тайлбар)",type:"pairs"},{key:"statusTitle",label:"Статусын гарчиг"},{key:"names",label:"Нэрс (жишээ: Бат ♥ Сараа)"},
+      {key:"status",label:"Статус (жишээ: Салшгүй хос)"},{key:"statusLine",label:"Статусын тайлбар"},
+      {key:"meters",label:"Хэмжүүр (мөр бүрт: нэр | 0-100)",type:"pairs"},{key:"topTitle",label:"Жагсаалтын гарчиг"},
       {key:"top",label:"Шилдэг 5 мөч (мөр бүрт нэг)",type:"lines"},{key:"songTitle",label:"Дууны гарчиг"},{key:"song",label:"Дууны нэр"},
       {key:"letter",label:"Захидал"},{key:"finale",label:"Төгсгөлийн үг"},{key:"slideSeconds",label:"Нэг хуудас хэдэн секунд",type:"number"},{key:"brand",label:"Брэнд"}]};
 })();
@@ -345,7 +398,7 @@ window.NANDIN_PAGE = (function(){
 })();
 
 </script>
-<a class="nd-back" href="../../">← Бүх загвар</a><a class="nd-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D0%B8%D0%B4%D0%BD%D0%B8%D0%B9%20%D0%BE%D0%BD%D1%8B%20%D0%B4%D2%AF%D0%BD%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Энийг захиалах (14,900₮)</a>
-<script>if(/[?&]edit=1(&|$)/.test(location.search)){var b=document.querySelector(".nd-buy");if(b)b.textContent="Усан тэмдэггүй авах · 14,900₮";}</script>
+<a class="nd-back" href="../../">← Бүх загвар</a><a class="nd-buy" href="https://m.me/61596656535979?text=%D0%A1%D0%B0%D0%B9%D0%BD%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0.%20%C2%AB%D0%91%D0%B8%D0%B4%D0%BD%D0%B8%D0%B9%20%D0%BE%D0%BD%D1%8B%20%D0%B4%D2%AF%D0%BD%C2%BB%20%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%20%D0%B7%D0%B0%D1%85%D0%B8%D0%B0%D0%BB%D0%BC%D0%B0%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D0%BD%D0%B0." target="_blank" rel="noopener">Энийг захиалах (9,900₮)</a>
+<script>if(/[?&]edit=1(&|$)/.test(location.search)){var b=document.querySelector(".nd-buy");if(b)b.textContent="Усан тэмдэггүй авах · 9,900₮";}</script>
 </body>
 </html>
