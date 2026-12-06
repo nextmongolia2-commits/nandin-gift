@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Нандин — Шинэ жилийн интерактив мэндчилгээ</title>
-<meta name="description" content="Хайртай хүндээ зориулсан, гараараа нээж үзэх шинэ жилийн бэлэг. 13 интерактив мэндчилгээний загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Шинэ жилийн санал: эхний сайт 9,900₮, 2 дахь сайтаас 14,900₮.">
+<meta name="description" content="Хайртай хүндээ зориулсан, гараараа нээж үзэх шинэ жилийн бэлэг. 13 интерактив мэндчилгээний загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. 7 хоног: эхний сайт 5,000₮, 2 дахь сайтаас 9,900₮. 12/13 хүртэл.">
 <meta name="theme-color" content="#07060a">
 <meta property="og:title" content="Нандин — Шинэ жилийн интерактив мэндчилгээ">
-<meta property="og:description" content="13 загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. Шинэ жилийн санал: эхний сайт 9,900₮, 2 дахь сайтаас 14,900₮.">
+<meta property="og:description" content="13 загвар. Бид таны нэр, үг, зургаар 15 минутад бэлэн хувийн линк болгоод өгнө. 7 хоног: эхний сайт 5,000₮, 2 дахь сайтаас 9,900₮. 12/13 хүртэл.">
 <meta property="og:image" content="assets/logo.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="mn_MN">
@@ -73,7 +73,8 @@ h1{font-family:Serif,serif;font-weight:500;font-size:clamp(28px,7.2vw,62px);line
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 6px}
 .price .old{color:#8a7a68;text-decoration:line-through;text-decoration-color:#8a7a68;font-size:18px}
 .price .now{font-family:Serif,serif;font-size:clamp(30px,6.4vw,42px);color:var(--gold-2);font-weight:600}
-.price-note{font-size:14px;color:var(--gold);letter-spacing:.03em;margin:0 0 18px;font-weight:600}
+.price-note{font-size:14px;color:var(--gold);letter-spacing:.03em;margin:0 0 6px;font-weight:600}
+.price-count{font-size:13px;color:var(--gold-2);letter-spacing:.04em;margin:0 0 18px;font-weight:600}
 .promise{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(230,200,138,.05);
   font-size:16px;line-height:1.55;max-width:36em}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
@@ -218,10 +219,11 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
       <h1>Хайртай хүндээ зориулсан, гараараа нээж үзэх бэлэг.</h1>
       <p class="lead">Найз, хайртай хүн, ээж аав — хэнд ч илгээж болно. Загвараа дарж үзээд захиалаарай.</p>
       <div class="price">
-        <span class="old">14,900₮</span>
-        <span class="now">9,900₮</span>
+        <span class="old" data-price="old">9,900₮</span>
+        <span class="now" data-price="first">5,000₮</span>
       </div>
-      <p class="price-note">Шинэ жилийн санал • Эхний сайт 9,900₮ • 2 дахь сайтаас 14,900₮ • 12/31 хүртэл</p>
+      <p class="price-note" data-price="hero-note">7 хоногийн үнэ • Эхний сайт 5,000₮ • 2 дахь сайтаас 9,900₮ • 12/13 хүртэл</p>
+      <p class="price-count" data-price="count"></p>
       <p class="free-note"><span><b>Үнэгүй засаад үз</b> — <em>Төлбөл усан тэмдэггүй, таны нэр дээр.</em></span></p>
       <div class="ctas">
         <a class="btn btn-gold" href="#zagvar">Загварууд үзэх</a>
@@ -415,7 +417,7 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
     <div class="order-box">
       <p class="sec-kicker">Захиалга</p>
       <h2>Одоо захиалбал 15 минутад линк бэлэн.</h2>
-      <p class="lead">Загвараа сонгоод, хүлээн авагчийн нэр, хэлэх үг, нэмэх зургаа явуулаарай. Бид бэлэн хувийн линк болгоод өгнө. Шинэ жилээр олон хүнд өгөх гэж байгаа бол: эхний сайт 9,900₮, 2 дахь сайтаас 14,900₮. 12/31 хүртэл.</p>
+      <p class="lead" data-price="order-lead">Загвараа сонгоод, хүлээн авагчийн нэр, хэлэх үг, нэмэх зургаа явуулаарай. Бид бэлэн хувийн линк болгоад өгнө. 7 хоног: эхний сайт 5,000₮, 2 дахь сайтаас 9,900₮. 12/13 хүртэл.</p>
       <p class="free-note"><span><b>Үнэгүй засаад үз</b> — <em>Төлбөл усан тэмдэггүй, таны нэр дээр.</em></span></p>
       <div class="channels">
         <a class="btn btn-gold" href="https://m.me/61596656535979" target="_blank" rel="noopener">Мессенжерээр захиалах</a>
@@ -434,7 +436,7 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
 </div>
 
 <div class="sticky">
-  <a class="btn btn-gold" href="https://m.me/61596656535979" target="_blank" rel="noopener">Захиалах · 9,900₮-өөс</a>
+  <a class="btn btn-gold" href="https://m.me/61596656535979" target="_blank" rel="noopener" data-price="sticky">Захиалах · 5,000₮-өөс</a>
 </div>
 
 <audio id="ny-ambient" src="assets/ny-ambient.mp3" preload="auto" loop playsinline></audio>
@@ -588,5 +590,6 @@ footer .nm{font-family:Serif,serif;letter-spacing:.22em;color:var(--gold);font-s
   audio.addEventListener("pause", function(){ if(!wanted) setUI(false); });
 })();
 </script>
+<script src="assets/nandin-price.js"></script>
 </body>
 </html>
